@@ -6,7 +6,7 @@ bot_details = {}
 try:
     with open(config_file, "r") as config:
         bot_details = yaml.load(config.read(), Loader=yaml.SafeLoader)
-except:
+except Exception:
     print("To test discord bot posting, you need to create a file "
           "called config.yaml in the root directory with your bot "
           "details. NEVER COMMIT THIS FILE.")
@@ -16,7 +16,7 @@ octo_config = {}
 try:
     with open(octoprint_config, "r") as config:
         octo_config = yaml.load(config.read(), Loader=yaml.SafeLoader)
-except:
+except Exception:
     print("Run the test.[sh|bat] script first to initialise the testenv.")
     exit()
 
